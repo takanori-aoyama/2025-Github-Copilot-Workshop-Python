@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <header class="card__header">
+    <div class="card__title">ポモドーロタイマー</div>
+    <div class="card__window-buttons" aria-hidden="true">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+  </header>
+
+  <div class="timer">
+    <p class="timer__mode" id="mode-label">作業</p>
+    <div class="timer__ring" aria-live="polite">
+      <div class="timer__progress" id="progress-ring"></div>
+      <div class="timer__value" id="time-value">25:00</div>
+    </div>
+    <div class="timer__controls">
+      <button id="start-btn" class="btn btn-primary">開始</button>
+      <button id="reset-btn" class="btn btn-ghost">リセット</button>
+      <button id="skip-btn" class="btn btn-ghost">スキップ</button>
+    </div>
+  </div>
+
+  <section class="summary" aria-live="polite">
+    <div class="summary__title">今日の進捗</div>
+    <div class="summary__items">
+      <div class="summary__item">
+        <div class="summary__value" id="cycles-done">0</div>
+        <div class="summary__label">完了</div>
+      </div>
+      <div class="summary__item">
+        <div class="summary__value" id="focus-time">0分</div>
+        <div class="summary__label">集中時間</div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}
